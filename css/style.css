@@ -423,3 +423,83 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: 0; }
 @keyframes ptflap { 50% { transform: scaleY(-.6); } }
 .brush { transform-box: fill-box; transform-origin: 100% 0%; animation: brush .6s ease-in-out infinite alternate; }
 @keyframes brush { to { transform: rotate(10deg); } }
+
+/* Ocean animations */
+.tide { animation: tide 6s ease-in-out infinite; }
+@keyframes tide { 50% { transform: translateX(-40px); } }
+.leap { animation: leap 4s ease-in-out infinite; }
+@keyframes leap { 0%, 100% { transform: translate(0,30px); } 50% { transform: translate(10px,-10px); } }
+.splash { animation: glow 2s ease-in-out infinite; }
+.swimdrift { animation: drift2 6s ease-in-out infinite; }
+.swimdrift.slow { animation-duration: 11s; }
+.paddle { transform-box: fill-box; transform-origin: 0% 100%; animation: honk 1.4s ease-in-out infinite; }
+.spout { animation: glow 3s ease-in-out infinite; }
+.kick { animation: honk .7s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 50%; }
+.bubble { animation: bubble 2s linear infinite; }
+@keyframes bubble { from { transform: translateY(20px); opacity: 0; } 20% { opacity: .9; } to { transform: translateY(-60px); opacity: 0; } }
+.school { animation: school 7s ease-in-out infinite; }
+@keyframes school { 50% { transform: translate(-30px,10px); } }
+.patrol { animation: patrol 9s ease-in-out infinite; }
+@keyframes patrol { 50% { transform: translateX(-50px); } }
+.pulse { transform-box: fill-box; transform-origin: 50% 0%; animation: jpulse 1.8s ease-in-out infinite; }
+@keyframes jpulse { 30% { transform: translateY(-8px) scale(1.05,.9); } 60% { transform: translateY(-12px); } }
+
+/* Electricity animations */
+.zipflow { animation: zipflow 1s linear infinite; }
+@keyframes zipflow { to { stroke-dashoffset: -32; } }
+.shine { animation: twinkle 3s ease-in-out infinite; }
+.glow-on { animation: glowon 3s ease-in-out infinite; }
+@keyframes glowon { 0%, 100% { opacity: .9; } 50% { opacity: .55; } }
+.frizz { animation: frizz .8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes frizz { to { transform: scaleY(1.15); } }
+.pop { animation: pop 4s ease-in-out infinite; }
+@keyframes pop { 0%, 70%, 100% { transform: translateY(14px); } 78%, 92% { transform: translateY(-6px); } }
+.needle { animation: needle 4s ease-in-out infinite; }
+@keyframes needle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(6deg); } }
+.fanspin { animation: propspin .4s linear infinite; }
+.charge { animation: glow 1.6s ease-in-out infinite; }
+.pedal { transform-box: fill-box; transform-origin: 50% 0%; animation: honk .8s ease-in-out infinite; }
+
+/* Rocks & Caves animations */
+.dropfall { animation: dropfall 2s ease-in infinite; }
+@keyframes dropfall { 0%, 40% { transform: translateY(0); opacity: 1; } 90% { transform: translateY(130px); opacity: 1; } 100% { transform: translateY(140px); opacity: 0; } }
+.batfly { animation: batfly 8s ease-in-out infinite; }
+@keyframes batfly { 50% { transform: translate(140px,-40px); } }
+.glint { animation: twinkle 2.5s ease-in-out infinite; }
+.liftmove { animation: liftmove 8s ease-in-out infinite; }
+@keyframes liftmove { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-240px); } }
+.cartroll { animation: patrol 6s ease-in-out infinite; }
+.hammer { transform-box: fill-box; transform-origin: 0% 0%; animation: brush .5s ease-in-out infinite alternate; }
+
+/* Machines animations */
+.wheelspin { animation: propspin 3s linear infinite; }
+.sailspin { animation: propspin 7s linear infinite; }
+.screwturn { animation: screwturn .8s linear infinite; }
+@keyframes screwturn { to { transform: translateX(16px); } }
+.waterup { animation: waterup 3s linear infinite; }
+@keyframes waterup { from { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateX(120px); opacity: 0; } }
+.bucket { animation: bucket 5s ease-in-out infinite; }
+@keyframes bucket { 50% { transform: translateY(40px); } }
+.seesaw { transform-box: fill-box; transform-origin: 50% 50%; animation: seesaw 4s ease-in-out infinite; }
+@keyframes seesaw { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+.rampbox { animation: rampbox 5s ease-in-out infinite; }
+@keyframes rampbox { 0%, 10% { transform: translate(0,0); } 80%, 100% { transform: translate(52px,-36px); } }
+.hookmove { animation: hookmove 7s ease-in-out infinite; }
+@keyframes hookmove { 50% { transform: translateX(-60px); } }
+.gearcw { animation: propspin 6s linear infinite; }
+.crank { transform-box: fill-box; transform-origin: 100% 0%; animation: propspin 6s linear infinite; }
+.gearccw { animation: propspin 3.5s linear infinite reverse; }
+.boing { transform-box: fill-box; transform-origin: 50% 100%; animation: boing 3s ease-in-out infinite; }
+@keyframes boing { 0%, 60%, 100% { transform: scaleY(.15); } 70% { transform: scaleY(1.1); } 80% { transform: scaleY(.95); } }
+.printhead { animation: printhead 3s ease-in-out infinite; }
+@keyframes printhead { 50% { transform: translateX(-20px); } }
+.piston { animation: piston .6s ease-in-out infinite alternate; }
+@keyframes piston { to { transform: translateX(8px); } }
+.pendulum { transform-box: fill-box; transform-origin: 50% 0%; animation: pend 2s ease-in-out infinite; }
+@keyframes pend { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+.pressdown { animation: pressdown 3s ease-in-out infinite; }
+@keyframes pressdown { 50% { transform: translateY(12px); } }
+.scribble { animation: honk .5s ease-in-out infinite; transform-box: fill-box; transform-origin: 0% 50%; }
+.ideapop { animation: glow 3s ease-in-out infinite; }
+.robotarm { transform-box: fill-box; transform-origin: 25% 100%; animation: robotarm 4s ease-in-out infinite; }
+@keyframes robotarm { 50% { transform: rotate(-14deg); } }
