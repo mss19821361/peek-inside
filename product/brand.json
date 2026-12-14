@@ -8,5 +8,11 @@
   "price": "",
   "buy_url": "",
   "contact_email": "",
-  "seller_name": ""
+  "seller_name": "",
+  "free_worlds": [
+    "airport",
+    "volcano"
+  ],
+  "payment_link_id": "",
+  "revoked_key_ids": []
 }
