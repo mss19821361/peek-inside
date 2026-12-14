@@ -30,7 +30,7 @@ pool deck, lifeboats, cabins, restaurant, galley, theatre, engine room, water ma
 propeller, rudder, anchor, bow thruster, bulbous bow and hull. Waves roll, a dolphin jumps, the propeller
 spins, engine pistons pump, smoke puffs from the funnel and a spotlight sweeps the theatre stage.
 
-**Stars & Planets**, **Dinosaurs**, **Weather**, **Insects** and **The Ocean** are switched on. Electricity & Magnets, Rocks & Caves and Machines & Inventions are drawn and ready but **switched off** for now (their files are not loaded).
+**Stars & Planets**, **Dinosaurs**, **Weather**, **Insects**, **The Ocean** and **Electricity & Magnets** are switched on. Rocks & Caves and Machines & Inventions are drawn and ready but **switched off** for now (their files are not loaded).
 They show on the home screen as locked "Coming soon" tiles (the COMING list in `js/app.js`); a tile unlocks by itself once its model file is loaded.
 To switch one on, add its `<script src="js/things/NAME.js"></script>` line to `index.html` after ship.js,
 add `'js/things/NAME.js'` to the FILES list in `sw.js` (and bump the CACHE number), and upload its
