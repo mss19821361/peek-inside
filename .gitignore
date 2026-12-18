@@ -1,0 +1,5 @@
+build/
+product/private-words.txt
+tools/models/
+__pycache__/
+.pytest_cache/

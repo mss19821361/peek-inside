@@ -153,6 +153,26 @@ python3 -m http.server 8000
 ```
 then open http://localhost:8000
 
+## The product version (to sell)
+
+This repo stays the family version. `tools/build_product.py` makes a separate, clean copy to sell:
+
+```
+python3 tools/build_product.py     # writes build/product/ (ignored by git)
+python3 -m pytest tests/           # checks the build
+```
+
+- `build/product/site/` is the website to upload to any static host: a landing page (`index.html`),
+  a privacy page and the app itself in `app/`.
+- `build/product/store-copy.md` is the text for the shop or merchant product page.
+- The name, tagline, price, buy link and contact email live in `product/brand.json`.
+  The landing and privacy wording lives in `product/pages.py`.
+- Left out of the product: the question mailbox (`js/ask.js`, `js/config.js`, `answers.txt`, `answers/`)
+  and the "Coming soon" tiles (set `show_coming_soon` to `true` to keep them).
+- The build stops if any personal text is left: the email and signature from `js/config.js`, the old name,
+  and every line of `product/private-words.txt` (create it yourself, one word per line, e.g. first names;
+  git ignores it so it is never published).
+
 ## Adding the next thing (ship, castle, …)
 
 1. Copy `js/things/airport.js` to e.g. `js/things/castle.js`.
