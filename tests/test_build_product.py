@@ -37,7 +37,7 @@ def test_every_file_the_app_loads_is_there(tmp_path):
 
 
 def test_renamed_and_coming_soon_hidden(tmp_path):
-    out = run(tmp_path, {'name': 'Test World', 'short_name': 'TW'})
+    out = run(tmp_path, {'name': 'Test World', 'short_name': 'TW', 'free_worlds': []})
     app = out / 'site' / 'app'
     assert json.loads((app / 'manifest.json').read_text())['short_name'] == 'TW'
     assert '<title>Test World</title>' in (app / 'index.html').read_text()
@@ -57,3 +57,25 @@ def test_leak_check_catches_personal_text(tmp_path):
     (site / 'a.js').write_text('// Love, Dad')
     assert bp.check_clean(str(tmp_path), ['Love, Dad'])
     assert not bp.check_clean(str(tmp_path), ['Granny'])
+
+
+def test_paid_worlds_are_locked_and_routed_to_the_worker(tmp_path):
+    out = run(tmp_path, {'free_worlds': ['airport', 'volcano']})
+    app = out / 'site' / 'app'
+    sw = (app / 'sw.js').read_text()
+    assert "'js/things/airport.js'" in sw and "'js/things/body.js'" not in sw
+    assert 'r.status === 403' in sw
+    js = (app / 'js' / 'app.js').read_text()
+    assert '"id": "body"' in js and 'href="unlock.html"' in js and '"id": "airport"' not in js
+    assert "localStorage.getItem('cc_key')" in (app / 'index.html').read_text()
+    assert (app / 'unlock.html').exists() and (out / 'worker.js').exists()
+    routes = json.loads((out / 'wrangler.jsonc').read_text())['assets']['run_worker_first']
+    assert '/app/js/things/body.js' in routes and '/app/audio/body/*' in routes
+    assert not any('airport' in r or 'volcano' in r for r in routes)
+    assert 'Free' in (out / 'site' / 'index.html').read_text()
+
+
+def test_unknown_free_world_is_an_error(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit):
+        run(tmp_path, {'free_worlds': ['castle']})

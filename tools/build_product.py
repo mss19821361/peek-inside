@@ -10,6 +10,10 @@ What it does (the family version in this repo is never changed):
   * hides the "Coming soon" tiles unless brand.json says show_coming_soon: true
   * writes a landing page (<out>/site/index.html) and a privacy page
   * writes store copy (<out>/store-copy.md) for the shop / merchant listing
+  * paid unlock (when brand.json lists "free_worlds"): the other worlds are
+    locked until bought. Writes <out>/worker.js and <out>/wrangler.jsonc so the
+    site deploys as a Cloudflare Worker that serves paid files only to buyers.
+    See product/worker/README.md.
   * stops with an error if any personal text is left in the copy: the email and
     signature from js/config.js, the old name, and every line of
     product/private-words.txt (one word per line, e.g. your child's name;
@@ -84,8 +88,24 @@ def patch_index(text, brand):
     return text
 
 
-def patch_sw(text, brand, version):
+SW_FETCH = """e.respondWith(fetch(e.request).then(r => {
+    const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r;
+  })"""
+SW_FETCH_PAID = """e.respondWith(fetch(e.request).then(r => {
+    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }
+    // A paid file the server refused (e.g. cookie lost): keep using the copy bought earlier.
+    if (r.status === 403) return caches.match(e.request, { ignoreSearch: true }).then(c => c || r);
+    return r;
+  })"""
+
+
+def patch_sw(text, brand, version, paid=()):
     text = re.sub(r"\s*'(js/ask\.js|js/config\.js|answers\.txt)',?", '', text)
+    if paid:
+        text = re.sub(r"\s*'js/things/(%s)\.js',?" % '|'.join(map(re.escape, paid)), '', text)
+        if SW_FETCH not in text:
+            sys.exit('sw.js: could not find the fetch handler to patch')
+        text = text.replace(SW_FETCH, SW_FETCH_PAID)
     text = re.sub(r"const CACHE = '[^']*'", f"const CACHE = '{slug(brand['name'])}-{version}'", text)
     return text
 
@@ -97,12 +117,61 @@ def patch_manifest(text, brand):
     return json.dumps(m, indent=2, ensure_ascii=False) + '\n'
 
 
-def patch_app(text, brand):
-    if not brand.get('show_coming_soon'):
-        text, n = re.subn(r'const COMING = \[.*?\];', 'const COMING = [];', text, flags=re.S)
-        if n != 1:
-            sys.exit('js/app.js: could not find the COMING list')
+SOON_TILE = """`<div class="tile soon"><span class="tile-emoji">${c.emoji}</span><span class="tile-name">${esc(c.name)}</span><span class="tile-tag">Coming soon</span><span class="lock">🔒</span></div>`"""
+LOCKED_TILE = """`<a class="tile soon" href="unlock.html"><span class="tile-emoji">${c.emoji}</span><span class="tile-name">${esc(c.name)}</span><span class="tile-tag">Tap to unlock</span><span class="lock">🔒</span></a>`"""
+
+
+def patch_app(text, brand, paid_worlds=()):
+    if paid_worlds:
+        items = ', '.join(json.dumps({'id': w['id'], 'emoji': w['emoji'], 'name': w['name']}, ensure_ascii=False)
+                          for w in paid_worlds)
+        coming = f'const COMING = [{items}];'
+    elif not brand.get('show_coming_soon'):
+        coming = 'const COMING = [];'
+    else:
+        return text
+    text, n = re.subn(r'const COMING = \[.*?\];', lambda m: coming, text, flags=re.S)
+    if n != 1:
+        sys.exit('js/app.js: could not find the COMING list')
+    if paid_worlds:
+        if SOON_TILE not in text:
+            sys.exit('js/app.js: could not find the "Coming soon" tile to patch')
+        text = text.replace(SOON_TILE, LOCKED_TILE)
     return text
+
+
+# Runs before the world files load: puts a saved key back into the cookie the server checks
+# (cookies can be cleared, and home-screen apps on iPad keep their own storage).
+KEY_COOKIE = """<script>try { var k = localStorage.getItem('cc_key');
+  if (k && document.cookie.indexOf('cc_key=') < 0) document.cookie = 'cc_key=' + encodeURIComponent(k) + '; Max-Age=315360000; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+} catch (e) {}</script>
+<style>a.tile { text-decoration: none; color: inherit; }</style>
+"""
+
+
+def split_worlds(brand, worlds):
+    """(free, paid) world lists. No "free_worlds" in brand.json means everything is free."""
+    free_ids = brand.get('free_worlds')
+    if not free_ids:
+        return worlds, []
+    unknown = set(free_ids) - {w['id'] for w in worlds}
+    if unknown:
+        sys.exit(f'brand.json: free_worlds has unknown ids: {sorted(unknown)}')
+    return [w for w in worlds if w['id'] in free_ids], [w for w in worlds if w['id'] not in free_ids]
+
+
+def wrangler_config(brand, paid):
+    routes = ['/api/*']
+    for w in paid:
+        routes += [f"/app/js/things/{w['id']}.js", f"/app/audio/{w['id']}/*"]
+    return json.dumps({
+        'name': slug(brand['name']),
+        'main': 'worker.js',
+        'compatibility_date': '2026-12-01',
+        'assets': {'directory': './site', 'binding': 'ASSETS', 'run_worker_first': routes},
+        'vars': {'PAYMENT_LINK': brand.get('payment_link_id', ''), 'REVOKED': ','.join(brand.get('revoked_key_ids', []))},
+    }, indent=2) + '\n'
+
 
 
 def slug(s):
@@ -147,6 +216,9 @@ def build(out, brand_path):
     if os.path.exists(out):
         shutil.rmtree(out)
     files = app_files()
+    worlds = thing_info(thing_files())
+    free, paid = split_worlds(brand, worlds)
+    paid_ids = [w['id'] for w in paid]
     digest = hashlib.sha1(json.dumps(brand, sort_keys=True).encode())
     for f in files:  # the cache name changes only when a file or the brand changes
         if not os.path.exists(os.path.join(ROOT, f)):
@@ -161,29 +233,34 @@ def build(out, brand_path):
             text = rename(read(src), brand)
             if f == 'index.html':
                 text = patch_index(text, brand)
+                if paid:
+                    text = text.replace('<script src="js/iso.js">', KEY_COOKIE + '<script src="js/iso.js">', 1)
             elif f == 'sw.js':
-                text = patch_sw(text, brand, version)
+                text = patch_sw(text, brand, version, paid_ids)
             elif f == 'manifest.json':
                 text = patch_manifest(text, brand)
             elif f == 'js/app.js':
-                text = patch_app(text, brand)
+                text = patch_app(text, brand, paid)
             write(dst, text)
         else:
             shutil.copyfile(src, dst)
 
-    worlds = thing_info(thing_files())
     sys.path.insert(0, os.path.join(ROOT, 'product'))
     import pages
-    write(os.path.join(site, 'index.html'), pages.landing(brand, worlds))
+    write(os.path.join(site, 'index.html'), pages.landing(brand, worlds, paid_ids))
     write(os.path.join(site, 'privacy.html'), pages.privacy(brand))
     shutil.copyfile(os.path.join(ROOT, 'icons', 'icon-192.png'), os.path.join(site, 'icon.png'))
-    write(os.path.join(out, 'store-copy.md'), pages.store_copy(brand, worlds))
+    write(os.path.join(out, 'store-copy.md'), pages.store_copy(brand, worlds, paid_ids))
+    if paid:
+        write(os.path.join(app, 'unlock.html'), pages.unlock(brand, free, paid))
+        shutil.copyfile(os.path.join(ROOT, 'product', 'worker', 'worker.js'), os.path.join(out, 'worker.js'))
+        write(os.path.join(out, 'wrangler.jsonc'), wrangler_config(brand, paid))
 
     problems = check_clean(out, personal_words(brand))
     if problems:
         sys.exit('Personal text left in the product build:\n  ' + '\n  '.join(sorted(set(problems))))
     n_parts = sum(len(w['parts']) for w in worlds)
-    print(f"Built {brand['name']}: {len(worlds)} worlds, {n_parts} parts -> {os.path.relpath(out, os.getcwd())}")
+    print(f"Built {brand['name']}: {len(worlds)} worlds ({len(free)} free), {n_parts} parts -> {os.path.relpath(out, os.getcwd())}")
     return brand, worlds
 
 

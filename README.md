@@ -169,6 +169,8 @@ python3 -m pytest tests/           # checks the build
   The landing and privacy wording lives in `product/pages.py`.
 - Left out of the product: the question mailbox (`js/ask.js`, `js/config.js`, `answers.txt`, `answers/`)
   and the "Coming soon" tiles (set `show_coming_soon` to `true` to keep them).
+- Paid unlock: the worlds in `free_worlds` are free and the rest are locked until bought. Set-up (Stripe
+  Payment Link + Cloudflare Worker) is in `product/worker/README.md`. Keys: `tools/license.py`.
 - The build stops if any personal text is left: the email and signature from `js/config.js`, the old name,
   and every line of `product/private-words.txt` (create it yourself, one word per line, e.g. first names;
   git ignores it so it is never published).
