@@ -30,7 +30,7 @@ pool deck, lifeboats, cabins, restaurant, galley, theatre, engine room, water ma
 propeller, rudder, anchor, bow thruster, bulbous bow and hull. Waves roll, a dolphin jumps, the propeller
 spins, engine pistons pump, smoke puffs from the funnel and a spotlight sweeps the theatre stage.
 
-**Stars & Planets**, **Dinosaurs**, **Weather**, **Insects**, **The Ocean** and **Electricity & Magnets** are switched on. Rocks & Caves and Machines & Inventions are drawn and ready but **switched off** for now (their files are not loaded).
+**Stars & Planets**, **Dinosaurs**, **Weather**, **Insects**, **The Ocean**, **Electricity & Magnets** and **Rocks & Caves** are switched on. Machines & Inventions is drawn and ready but **switched off** for now (their files are not loaded).
 They show on the home screen as locked "Coming soon" tiles (the COMING list in `js/app.js`); a tile unlocks by itself once its model file is loaded.
 To switch one on, add its `<script src="js/things/NAME.js"></script>` line to `index.html` after ship.js,
 add `'js/things/NAME.js'` to the FILES list in `sw.js` (and bump the CACHE number), and upload its
@@ -152,26 +152,6 @@ cd peek-inside
 python3 -m http.server 8000
 ```
 then open http://localhost:8000
-
-## The product version (to sell)
-
-This repo stays the family version. `tools/build_product.py` makes a separate, clean copy to sell:
-
-```
-python3 tools/build_product.py     # writes build/product/ (ignored by git)
-python3 -m pytest tests/           # checks the build
-```
-
-- `build/product/site/` is the website to upload to any static host: a landing page (`index.html`),
-  a privacy page and the app itself in `app/`.
-- `build/product/store-copy.md` is the text for the shop or merchant product page.
-- The name, tagline, price, buy link and contact email live in `product/brand.json`.
-  The landing and privacy wording lives in `product/pages.py`.
-- Left out of the product: the question mailbox (`js/ask.js`, `js/config.js`, `answers.txt`, `answers/`)
-  and the "Coming soon" tiles (set `show_coming_soon` to `true` to keep them).
-- The build stops if any personal text is left: the email and signature from `js/config.js`, the old name,
-  and every line of `product/private-words.txt` (create it yourself, one word per line, e.g. first names;
-  git ignores it so it is never published).
 
 ## Adding the next thing (ship, castle, …)
 
