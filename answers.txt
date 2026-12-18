@@ -96,3 +96,7 @@ picture: 🐋🐙🦈🌊
 # ZNBH
 Your wish came true, Matin! ⚡ Close the app and open it again: Electricity & Magnets is unlocked! Follow the electricity from the power station, along the power lines and into a house. Can you find out how a fridge magnet sticks, why your hair stands up on a balloon, and how a nail can turn into a magnet?
 picture: ⚡🧲💡🔋
+
+# EQFW
+Your wish came true, Matin! 💎 Close the app and open it again: Rocks & Caves is unlocked! Explore a mountain sliced in half: a dark cave full of stone icicles and sleeping bats, paintings made by people thousands of years ago, a secret gold vein, a purple crystal geode, and hot glowing magma deep underground. Can you find out how seashells ended up on top of a mountain?
+picture: 💎🦇⛏️🔥
