@@ -100,3 +100,7 @@ picture: ⚡🧲💡🔋
 # EQFW
 Your wish came true, Matin! 💎 Close the app and open it again: Rocks & Caves is unlocked! Explore a mountain sliced in half: a dark cave full of stone icicles and sleeping bats, paintings made by people thousands of years ago, a secret gold vein, a purple crystal geode, and hot glowing magma deep underground. Can you find out how seashells ended up on top of a mountain?
 picture: 💎🦇⛏️🔥
+
+# 4MR7
+Your wish came true, Matin! ⚙️ Close the app and open it again: Machines & Inventions is unlocked! Explore a yard and a workshop full of clever machines: a seesaw, a pulley, a windmill, a water wheel, a giant crane, a robot arm, a 3D printer, and a young inventor drawing a brand-new idea. Can you find all six simple machines? (Hint: lever, pulley, wheel, ramp, wedge and screw!)
+picture: ⚙️🏗️🦾💡
