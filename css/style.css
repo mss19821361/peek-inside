@@ -503,3 +503,58 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: 0; }
 .ideapop { animation: glow 3s ease-in-out infinite; }
 .robotarm { transform-box: fill-box; transform-origin: 25% 100%; animation: robotarm 4s ease-in-out infinite; }
 @keyframes robotarm { 50% { transform: rotate(-14deg); } }
+
+/* Batch 3 animations */
+.cloudpass { animation: cloudpass 40s linear infinite; }
+@keyframes cloudpass { to { transform: translateX(-1800px); } }
+.flapmove { transform-box: fill-box; transform-origin: 0% 0%; animation: honk 3s ease-in-out infinite; }
+.drive { animation: drive 8s linear infinite; }
+@keyframes drive { from { transform: translateX(-300px); } to { transform: translateX(300px); } }
+.dig { transform-box: fill-box; transform-origin: 100% 100%; animation: honk 2.5s ease-in-out infinite; }
+.metrorun { animation: metrorun 7s ease-in-out infinite; }
+@keyframes metrorun { 0% { transform: translateX(-900px); } 45%, 60% { transform: translateX(0); } 100% { transform: translateX(900px); } }
+.tlred { animation: tlred 6s steps(1) infinite; }
+@keyframes tlred { 0% { opacity: 1; } 50% { opacity: .25; } }
+.tlgreen { animation: tlgreen 6s steps(1) infinite; }
+@keyframes tlgreen { 0% { opacity: .25; } 50% { opacity: 1; } }
+.liftride { animation: liftride 9s ease-in-out infinite; }
+@keyframes liftride { 0%, 10% { transform: translateY(400px); } 45%, 55% { transform: translateY(-300px); } 90%, 100% { transform: translateY(400px); } }
+.liftride2 { animation: liftride2 9s ease-in-out infinite; }
+@keyframes liftride2 { 0%, 10% { transform: translateY(-300px); } 45%, 55% { transform: translateY(400px); } 90%, 100% { transform: translateY(-300px); } }
+.damperswing { transform-box: view-box; animation: damperswing 4s ease-in-out infinite; }
+@keyframes damperswing { 50% { transform: translateX(10px); } }
+.blink2 { animation: glow 1.6s ease-in-out infinite; }
+.gondola { animation: gondola 10s ease-in-out infinite; }
+@keyframes gondola { 50% { transform: translateY(160px); } }
+.swing { transform-box: fill-box; transform-origin: 50% 0%; animation: swing 3s ease-in-out infinite; }
+@keyframes swing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+.prowl { animation: prowl 10s ease-in-out infinite; }
+@keyframes prowl { 50% { transform: translateX(-40px); } }
+.antmarch { animation: antmarch 6s linear infinite; }
+@keyframes antmarch { from { transform: translateX(-60px); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translateX(80px); opacity: 0; } }
+.harvest { animation: harvest 12s ease-in-out infinite; }
+@keyframes harvest { 50% { transform: translateX(-60px); } }
+.graze { transform-box: fill-box; transform-origin: 50% 100%; animation: honk 4s ease-in-out infinite; }
+.peck { transform-box: fill-box; transform-origin: 50% 100%; animation: peck 1.6s ease-in-out infinite; }
+@keyframes peck { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(20deg); } }
+.sunpulse { animation: glowon 4s ease-in-out infinite; }
+.auroraflow { animation: aurora 6s ease-in-out infinite; }
+@keyframes aurora { 0%, 100% { opacity: .35; transform: translateY(0); } 50% { opacity: .75; transform: translateY(10px); } }
+.waddle { transform-box: fill-box; transform-origin: 50% 100%; animation: waddle 1.2s ease-in-out infinite; }
+@keyframes waddle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.wavego { animation: wavego 2s linear infinite; opacity: 0; }
+@keyframes wavego { 0% { opacity: 0; } 20% { opacity: .9; } 100% { opacity: 0; } }
+.buzzdrum { animation: buzzdrum .25s ease-in-out infinite alternate; }
+@keyframes buzzdrum { to { transform: translateX(1.5px); } }
+.conepulse { transform-box: fill-box; transform-origin: 50% 50%; animation: conepulse .4s ease-in-out infinite alternate; }
+@keyframes conepulse { to { transform: scale(1.3); } }
+.notefloat { animation: notefloat 3s ease-out infinite; opacity: 0; }
+@keyframes notefloat { 0% { transform: translate(0,0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(30px,-60px); opacity: 0; } }
+.drumhit { transform-box: fill-box; transform-origin: 50% 100%; animation: drumhit .5s ease-in-out infinite alternate; }
+@keyframes drumhit { to { transform: rotate(8deg); } }
+.stringbuzz { animation: buzzdrum .08s linear infinite alternate; }
+.echofade { animation: glow 2.4s ease-in-out infinite; }
+.earflap { transform-box: fill-box; transform-origin: 100% 50%; animation: honk 2s ease-in-out infinite; }
+.pixglow { animation: glowon 1.8s ease-in-out infinite; }
+.typing { animation: typing .3s ease-in-out infinite alternate; }
+@keyframes typing { to { transform: translateY(3px); } }

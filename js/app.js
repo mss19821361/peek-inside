@@ -12,6 +12,14 @@
     { id: 'electricity', emoji: '⚡', name: 'Electricity & Magnets' },
     { id: 'rocks', emoji: '💎', name: 'Rocks & Caves' },
     { id: 'machines', emoji: '⚙️', name: 'Machines & Inventions' },
+    { id: 'plane', emoji: '✈️', name: 'Aeroplane' },
+    { id: 'undercity', emoji: '🏙️', name: 'Under the City' },
+    { id: 'skyscraper', emoji: '🏢', name: 'Skyscraper' },
+    { id: 'rainforest', emoji: '🦜', name: 'Rainforest' },
+    { id: 'farm', emoji: '🐄', name: 'Farm & Food' },
+    { id: 'polar', emoji: '🐧', name: 'Polar Lands' },
+    { id: 'sound', emoji: '🎵', name: 'Sound & Music' },
+    { id: 'computer', emoji: '💻', name: 'Inside a Computer' },
     { id: 'castle', emoji: '🏰', name: 'Castle' }
   ];
 
