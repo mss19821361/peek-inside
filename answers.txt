@@ -104,3 +104,7 @@ picture: 💎🦇⛏️🔥
 # 4MR7
 Your wish came true, Matin! ⚙️ Close the app and open it again: Machines & Inventions is unlocked! Explore a yard and a workshop full of clever machines: a seesaw, a pulley, a windmill, a water wheel, a giant crane, a robot arm, a 3D printer, and a young inventor drawing a brand-new idea. Can you find all six simple machines? (Hint: lever, pulley, wheel, ramp, wedge and screw!)
 picture: ⚙️🏗️🦾💡
+
+# JFUK
+Great idea, Matin! 🎤 You can help choose the new voice! Ask Dad to play you the four voice samples, and pick your favourite: the lively one, the playful one, or the storyteller. Once you've chosen, Peek Inside will start talking in that voice, with even more excitement!!!
+picture: 🎤🎉🔊
