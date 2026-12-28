@@ -28,6 +28,11 @@
     set(id, s) { try { localStorage.setItem('peek.explored.' + id, JSON.stringify([...s])); } catch (e) {} }
   };
 
+  // Narration voices. The classic recordings stay in audio/, the playful ones live in audio-playful/.
+  const VOICES = { playful: { label: '🎙️ Playful voice', dir: 'audio-playful' }, classic: { label: '🎙️ Classic voice', dir: 'audio' } };
+  const voice = () => { try { const v = localStorage.getItem('peek.voice'); return VOICES[v] ? v : 'playful'; } catch (e) { return 'playful'; } };
+  const audioFor = (tid, pid) => { const v = voice(), other = v === 'playful' ? 'classic' : 'playful'; return [`${VOICES[v].dir}/${tid}/${pid}.mp3`, `${VOICES[other].dir}/${tid}/${pid}.mp3`]; };
+
   const app = document.getElementById('app');
   let cleanup = null;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -50,16 +55,22 @@
         <span class="tile-name">${esc(t.name)}</span>
         <span class="tile-tag">${esc(t.tagline)}</span>
         <span class="tile-bar"><i style="width:${pct}%"></i></span>
-        <span class="tile-count">${n === total ? '🏆 All explored!' : `⭐ ${n} of ${total} explored`}</span>
+        <span class="tile-count">${n === total ? '🏆 All explored!' : `✅ ${n} of ${total} explored`}</span>
       </button>`;
-    }).join('') + COMING.filter(c => !THINGS.some(t => t.id === c.id)).map(c => `<div class="tile soon"><span class="tile-emoji">${c.emoji}</span><span class="tile-name">${esc(c.name)}</span><span class="tile-tag">Coming soon</span><span class="lock">🔒</span></div>`).join('');
+    }).join('') + COMING.filter(c => !THINGS.some(t => t.id === c.id)).map(c => `<button class="tile soon" data-lock="${c.id}"><span class="tile-emoji">${c.emoji}</span><span class="tile-name">${esc(c.name)}</span><span class="tile-tag">${window.PeekFun ? PeekFun.lockTag(c) : 'Coming soon'}</span><span class="lock">🔒</span></button>`).join('');
     app.innerHTML = `<div class="home">
       <div class="clouds"><i></i><i></i><i></i></div>
-      <div class="home-mail">${window.PeekAsk ? PeekAsk.mailButton() : ''}</div>
+      <div class="home-mail"><button class="chip voicechip" id="voiceBtn">${VOICES[voice()].label}</button>${window.PeekFun ? '<div class="chip starchip"></div>' : ''}${window.PeekAsk ? PeekAsk.mailButton() : ''}</div>
       <header><h1>Peek Inside!</h1><p>Tap a picture to see how it works</p></header>
       <main class="grid">${tiles}</main>
     </div>`;
     app.querySelectorAll('.tile[data-id]').forEach(b => b.addEventListener('click', () => { location.hash = '#/' + b.dataset.id; }));
+    if (window.PeekFun) {
+      PeekFun.refreshCounters();
+      app.querySelectorAll('.tile[data-lock]').forEach(b => b.addEventListener('click', () => PeekFun.tryUnlock(COMING.find(c => c.id === b.dataset.lock), id => THINGS.some(t => t.id === id), route)));
+    }
+    const vb = app.querySelector('#voiceBtn');
+    if (vb) vb.onclick = () => { try { localStorage.setItem('peek.voice', voice() === 'playful' ? 'classic' : 'playful'); } catch (e) {} vb.textContent = VOICES[voice()].label; if (window.PeekFun) PeekFun.play('pop'); };
     if (window.PeekAsk) PeekAsk.wire(app, () => null);
   }
 
@@ -75,6 +86,7 @@
         <button class="round" id="homeBtn" aria-label="Home">🏠</button>
         <div class="chip title">${t.emoji} ${esc(t.name)}</div>
         <div class="chip prog" id="prog"></div>
+        ${window.PeekFun ? '<div class="chip starchip"></div>' : ''}
         ${window.PeekAsk ? PeekAsk.mailButton() : ''}
       </div>
       <div class="zoom">
@@ -82,6 +94,7 @@
         <button id="zout" aria-label="Zoom out">−</button>
         <button id="zhome" aria-label="See everything">⤢</button>
       </div>
+      ${window.PeekFun ? '<button class="findbtn" id="findBtn">🔍 Find it!</button>' : ''}
       <div class="hint" id="hint">👆 Tap the bouncing pins to explore<br>🤏 Pinch to zoom · drag to move</div>
       <div class="panel" id="panel" aria-live="polite"></div>
       <div class="celebrate" id="cel"></div>
@@ -112,7 +125,7 @@
     });
     function refreshPins() {
       t.parts.forEach(p => pinEls[p.id].classList.toggle('done', explored.has(p.id)));
-      prog.textContent = `⭐ ${explored.size} / ${t.parts.length}`;
+      prog.textContent = `✅ ${explored.size} / ${t.parts.length}`;
     }
     refreshPins();
 
@@ -129,7 +142,7 @@
     let selected = null, view = null;
     view = ISO.panZoom(svg, t.viewBox, scalePins, target => {
       const hit = target && target.closest && target.closest('[data-part]');
-      if (hit) openPart(hit.getAttribute('data-part'), true); else closePanel();
+      if (hit) { const pid = hit.getAttribute('data-part'); if (window.PeekFun && PeekFun.onTap(pid)) return; openPart(pid, true); } else if (!(window.PeekFun && PeekFun.playing())) closePanel();
     });
 
     // phones in portrait: start a bit closer in
@@ -151,6 +164,7 @@
       const p = t.parts[i];
       const first = !explored.has(id);
       explored.add(id); store.set(t.id, explored); refreshPins();
+      if (window.PeekFun) { PeekFun.react(t, p, pinEls[id], world); if (first) PeekFun.addStars(1, pinEls[id]); }
       if (selected) world.querySelectorAll(`[data-part="${selected}"]`).forEach(e => e.classList.remove('sel'));
       selected = id;
       world.querySelectorAll(`[data-part="${id}"]`).forEach(e => e.classList.add('sel'));
@@ -178,7 +192,7 @@
       panel.querySelector('#closeBtn').onclick = closePanel;
       const askBtn = panel.querySelector('#askBtn');
       if (askBtn) askBtn.onclick = () => { stopSpeaking(); PeekAsk.openAsk(t, p); };
-      panel.querySelector('#speakBtn').onclick = e => speak(e.currentTarget, [p.name, p.what, p.does, ...(p.steps || []).map(s => s[1]), 'Wow fact! ' + p.fact].join('. '), `audio/${t.id}/${p.id}.mp3`);
+      panel.querySelector('#speakBtn').onclick = e => speak(e.currentTarget, [p.name, p.what, p.does, ...(p.steps || []).map(s => s[1]), 'Wow fact! ' + p.fact].join('. '), audioFor(t.id, p.id));
       panel.querySelector('#nextBtn').onclick = () => {
         const rest = t.parts.slice(i + 1).concat(t.parts.slice(0, i + 1));
         const nxt = rest.find(q => !explored.has(q.id)) || t.parts[(i + 1) % t.parts.length];
@@ -186,7 +200,7 @@
       };
       if (fly) focusOn(p);
       hideHint();
-      if (first && explored.size === t.parts.length) celebrate();
+      if (first && explored.size === t.parts.length) { celebrate(); if (window.PeekFun) setTimeout(() => PeekFun.addStars(5, app.querySelector('.trophy')), 900); }
     }
     function closePanel() {
       stopSpeaking();
@@ -208,6 +222,11 @@
     function hideHint() { hint.classList.add('gone'); }
 
     app.querySelector('#homeBtn').onclick = () => { location.hash = ''; };
+    if (window.PeekFun) {
+      PeekFun.refreshCounters();
+      const fb = app.querySelector('#findBtn');
+      fb.onclick = () => { closePanel(); hideHint(); if (window.innerWidth >= 700) view.home(true); PeekFun.startGame({ t, pinEls, world, host: app.querySelector('.scene'), onStart: () => fb.classList.add('gone'), onEnd: () => fb.classList.remove('gone') }); };
+    }
     if (window.PeekAsk) PeekAsk.wire(app, () => t);
     app.querySelector('#zin').onclick = () => view.zoomBy(1.5);
     app.querySelector('#zout').onclick = () => view.zoomBy(1 / 1.5);
@@ -217,7 +236,7 @@
     (function loop(now) { scene.tick && scene.tick((now - t0) / 1000); raf = requestAnimationFrame(loop); })(t0);
     const onKey = e => { if (e.key === 'Escape') closePanel(); };
     document.addEventListener('keydown', onKey);
-    cleanup = () => { cancelAnimationFrame(raf); clearTimeout(hintTimer); view.destroy(); document.removeEventListener('keydown', onKey); };
+    cleanup = () => { if (window.PeekFun) PeekFun.endGame(); cancelAnimationFrame(raf); clearTimeout(hintTimer); view.destroy(); document.removeEventListener('keydown', onKey); };
   }
 
   /* ---------- How and Why (tap to reveal) ---------- */
@@ -251,13 +270,19 @@
     if (speakingBtn === btn) { stopSpeaking(); return; }
     stopSpeaking();
     speakingBtn = btn; btn.textContent = '⏹ Stop';
-    if (!src) { deviceVoice(btn, text); return; }
+    const list = (Array.isArray(src) ? src : [src]).filter(Boolean);
     player.onended = () => { if (speakingBtn === btn) resetBtn(); };
-    player.onerror = () => { if (speakingBtn === btn) deviceVoice(btn, text); };
-    player.src = src;
-    player.currentTime = 0;
-    const pr = player.play();
-    if (pr && pr.catch) pr.catch(() => { if (speakingBtn === btn) deviceVoice(btn, text); });
+    const next = () => {
+      if (speakingBtn !== btn) return;
+      const s = list.shift();
+      if (!s) { deviceVoice(btn, text); return; }
+      player.onerror = next;
+      player.src = s;
+      player.currentTime = 0;
+      const pr = player.play();
+      if (pr && pr.catch) pr.catch(err => { if (err && err.name === 'NotAllowedError') { if (speakingBtn === btn) resetBtn(); } else next(); });
+    };
+    next();
   }
   function bestVoice() {
     const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
@@ -279,7 +304,10 @@
   document.addEventListener('gesturestart', e => e.preventDefault());
   document.addEventListener('dblclick', e => e.preventDefault());
   window.addEventListener('hashchange', route);
-  window.addEventListener('DOMContentLoaded', () => { route(); if (window.PeekAsk) PeekAsk.start(); });
+  window.addEventListener('DOMContentLoaded', () => {
+    const go = () => { route(); if (window.PeekAsk) PeekAsk.start(); };
+    window.PeekFun ? PeekFun.loadUnlocked(id => THINGS.some(t => t.id === id), go) : go();
+  });
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
