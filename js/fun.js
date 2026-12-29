@@ -168,7 +168,37 @@
 
   /* ---------- "Find it!" game ---------- */
   let game = null;
-  function sayPrompt(text) {
+
+  /* Recorded Playful-voice clues: one file per topic in audio-playful/find/<topic>.mp3,
+     clip start/length (seconds) below. Falls back to the device voice if a file is missing. */
+  const FIND_IDX = {"airport":{"runway":[0.0,2.39],"takeoff":[3.19,2.13],"taxiway":[6.12,2.5],"apron":[9.42,2.15],"terminal":[12.37,2.33],"jetbridge":[15.5,2.3],"airplane":[18.6,2.05],"baggage":[21.45,2.45],"tower":[24.7,2.09],"radar":[27.59,1.98],"windsock":[30.38,2.24],"lights":[33.42,1.88],"hangar":[36.1,2.41],"fire":[39.31,2.58],"fuel":[42.69,2.07],"bus":[45.56,1.77],"carpark":[48.13,1.81],"train":[50.74,1.83]},"body":{"brain":[0.0,1.86],"eyes":[2.66,1.34],"ears":[4.8,1.92],"nose":[7.52,2.18],"mouth":[10.5,1.69],"lungs":[12.98,1.73],"heart":[15.51,1.94],"blood":[18.25,1.66],"stomach":[20.71,1.49],"liver":[23.01,1.86],"smallint":[25.66,1.98],"largeint":[28.45,1.58],"kidneys":[30.83,1.69],"bladder":[33.31,1.81],"bones":[35.93,1.43],"muscles":[38.15,1.54],"nerves":[40.49,1.96],"skin":[43.25,1.81]},"computer":{"screen":[0.0,2.01],"camera":[2.81,1.41],"code":[5.01,2.26],"safety":[8.07,1.9],"keyboard":[10.77,1.96],"mouse":[13.54,1.75],"cpu":[16.09,1.81],"ram":[18.7,1.54],"ssd":[21.03,1.83],"battery":[23.67,1.56],"fan":[26.03,1.47],"binary":[28.3,1.96],"router":[31.06,2.07],"email":[33.93,1.71],"tower":[36.44,1.86],"satellite":[39.09,1.79],"seacable":[41.69,1.83],"datacentre":[44.32,1.81]},"dinosaurs":{"trex":[0.0,1.98],"triceratops":[2.78,2.01],"stegosaurus":[5.59,2.13],"brachiosaurus":[8.52,2.09],"raptor":[11.41,1.66],"pteranodon":[13.88,1.73],"plesiosaur":[16.41,1.56],"ankylosaurus":[18.76,1.47],"parasaurolophus":[21.03,1.96],"nest":[23.8,1.71],"mammal":[26.3,1.79],"archaeopteryx":[28.9,2.15],"ferns":[31.85,1.86],"asteroid":[34.51,1.98],"footprints":[37.29,1.58],"layers":[39.67,2.03],"fossil":[42.5,1.96],"dig":[45.26,2.26]},"electricity":{"plant":[0.0,2.07],"pylons":[2.87,2.07],"transformer":[5.74,2.13],"solar":[8.67,2.26],"meter":[11.73,1.92],"wires":[14.45,1.98],"switch":[17.24,2.47],"bulb":[20.51,2.3],"battery":[23.62,1.96],"static":[26.38,1.83],"magnet":[29.01,1.86],"compass":[31.67,1.83],"motor":[34.3,2.24],"toaster":[37.34,1.96],"socket":[40.11,1.98],"electromagnet":[42.89,2.15],"car":[45.85,1.83],"dynamo":[48.48,1.56]},"farm":{"wheat":[0.0,1.66],"combine":[2.46,1.86],"scarecrow":[5.12,1.58],"tractor":[7.5,1.83],"mill":[10.13,1.79],"barn":[12.73,1.64],"milk":[15.17,1.81],"cows":[17.78,2.01],"sheep":[20.59,1.45],"dog":[22.84,1.73],"pigs":[25.37,1.62],"chickens":[27.79,1.79],"greenhouse":[30.38,1.69],"orchard":[32.86,1.47],"potatoes":[35.14,1.75],"irrigation":[37.69,1.58],"compost":[40.06,2.2],"shop":[43.06,2.05]},"insects":{"body":[0.0,2.03],"bee":[2.83,1.92],"hive":[5.55,1.83],"flower":[8.18,1.98],"butterfly":[10.97,1.64],"caterpillar":[13.41,1.6],"chrysalis":[15.81,2.07],"ladybird":[18.68,1.71],"ant":[21.18,1.98],"nest":[23.97,1.83],"dragonfly":[26.6,1.71],"grasshopper":[29.11,1.62],"firefly":[31.53,1.73],"spider":[34.06,1.58],"beetle":[36.44,1.71],"mantis":[38.94,1.64],"stick":[41.39,2.13],"worm":[44.32,1.83]},"machines":{"lever":[0.0,1.73],"pulley":[2.53,1.81],"wheel":[5.14,1.92],"ramp":[7.86,1.69],"wedge":[10.35,1.94],"screw":[13.09,2.11],"waterwheel":[16.0,1.41],"windmill":[18.21,1.34],"crane":[20.35,2.2],"bicycle":[23.35,1.71],"gears":[25.86,1.49],"spring":[28.15,1.54],"printer":[30.49,1.66],"steam":[32.95,2.26],"clock":[36.01,1.83],"press":[38.65,1.73],"robot":[41.17,1.69],"inventor":[43.66,2.2]},"ocean":{"tides":[0.0,1.94],"waves":[2.74,1.58],"dolphin":[5.12,1.94],"plankton":[7.86,2.28],"turtle":[10.94,1.86],"whale":[13.6,2.01],"reef":[16.41,2.09],"fish":[19.3,1.77],"diver":[21.87,1.73],"octopus":[24.39,1.92],"shark":[27.11,1.66],"jellyfish":[29.58,1.88],"submarine":[32.26,1.56],"squid":[34.61,1.98],"angler":[37.4,1.75],"vent":[39.95,2.05],"trench":[42.79,1.83],"zones":[45.43,1.81]},"plane":{"cockpit":[0.0,1.92],"radar":[2.72,1.73],"cabin":[5.25,1.98],"window":[8.03,1.71],"galley":[10.54,1.69],"toilet":[13.02,1.49],"masks":[15.32,2.01],"cargo":[18.12,1.49],"gear":[20.42,1.83],"fuel":[23.05,1.69],"engine":[25.54,2.24],"wing":[28.58,1.73],"blackbox":[31.1,2.01],"apu":[33.91,1.9],"tail":[36.61,1.96],"contrail":[39.37,2.01],"sky":[42.18,1.56],"lightning":[44.53,1.98]},"polar":{"icesheet":[0.0,1.88],"station":[2.68,2.3],"icecore":[5.78,2.13],"penguins":[8.71,1.54],"iceberg":[11.05,1.49],"seal":[13.34,2.01],"orca":[16.15,1.77],"krill":[18.72,2.05],"sun":[21.57,1.88],"seaice":[24.25,1.64],"bear":[26.69,1.66],"fox":[29.15,2.09],"igloo":[32.04,1.86],"aurora":[34.7,1.64],"northpole":[37.14,1.58],"narwhal":[39.52,2.01],"walrus":[42.33,1.77],"icebreaker":[44.9,1.86]},"praise":{"p0":[0.0,0.49],"p1":[1.29,0.68],"p2":[2.77,0.7],"p3":[4.28,0.79],"p4":[5.87,0.73]},"rainforest":{"emergent":[0.0,1.64],"canopy":[2.44,1.64],"understory":[4.89,1.54],"floor":[7.22,1.75],"roots":[9.77,1.83],"leaves":[12.41,1.79],"rain":[15.0,2.28],"river":[18.08,1.86],"jaguar":[20.74,1.71],"frog":[23.24,1.77],"toucan":[25.81,1.73],"sloth":[28.34,1.69],"monkey":[30.83,1.86],"leafcutter":[33.48,1.56],"morpho":[35.84,1.58],"bromeliad":[38.22,1.98],"snake":[41.0,1.56],"medicine":[43.36,1.92]},"rocks":{"cave":[0.0,1.92],"stalactites":[2.72,1.64],"stalagmites":[5.16,1.86],"bats":[7.82,1.92],"art":[10.54,1.94],"lake":[13.28,1.73],"shells":[15.81,1.98],"layers":[18.59,1.69],"erosion":[21.08,1.96],"soil":[23.84,2.26],"magma":[26.9,1.86],"marble":[29.56,1.92],"crystals":[32.28,1.92],"gold":[35.0,2.09],"coal":[37.89,2.35],"diamonds":[41.03,1.73],"mine":[43.56,1.77],"collector":[46.13,2.05]},"ship":{"bridge":[0.0,1.77],"radar":[2.57,2.07],"funnel":[5.44,1.62],"pool":[7.86,1.73],"lifeboats":[10.39,2.26],"cabins":[13.45,1.64],"restaurant":[15.89,1.92],"galley":[18.61,1.64],"theatre":[21.06,1.41],"engine":[23.26,1.66],"water":[25.73,2.77],"ballast":[29.3,1.98],"propeller":[32.09,1.77],"rudder":[34.66,1.66],"anchor":[37.12,1.81],"thruster":[39.73,1.66],"bulb":[42.2,1.6],"hull":[44.6,2.11]},"skyscraper":{"foundations":[0.0,1.81],"core":[2.61,1.79],"lift":[5.21,2.07],"liftmotor":[8.07,1.79],"stairs":[10.67,1.75],"glass":[13.22,1.66],"cleaners":[15.68,1.49],"damper":[17.97,1.66],"deck":[20.44,1.83],"spire":[23.07,1.81],"warninglight":[25.69,2.05],"wind":[28.53,2.15],"water":[31.49,2.09],"offices":[34.38,1.71],"homes":[36.89,1.49],"garden":[39.18,1.49],"crane":[41.47,1.96],"frame":[44.23,1.86]},"sound":{"ear":[0.0,1.56],"eardrum":[2.36,2.41],"cochlea":[5.57,1.79],"waves":[8.16,2.3],"voice":[11.26,2.24],"mic":[14.3,2.09],"speaker":[17.19,2.03],"drum":[20.02,1.81],"guitar":[22.63,1.92],"trumpet":[25.35,1.45],"xylophone":[27.61,1.96],"notes":[30.37,1.79],"loud":[32.96,1.81],"echo":[35.57,1.96],"speed":[38.34,1.69],"animals":[40.82,1.9],"tincan":[43.52,1.77],"space":[46.09,1.66]},"space":{"sun":[0.0,1.81],"mercury":[2.61,2.35],"venus":[5.76,1.69],"earth":[8.25,1.22],"moon":[10.26,1.86],"mars":[12.92,1.54],"asteroids":[15.25,1.92],"jupiter":[17.97,1.69],"saturn":[20.46,1.81],"uranus":[23.07,1.88],"neptune":[25.75,1.79],"pluto":[28.34,1.66],"comet":[30.81,2.2],"iss":[33.8,1.69],"rocket":[36.29,1.88],"astronaut":[38.97,1.62],"telescope":[41.39,1.98],"stars":[44.17,1.79]},"trains":{"passenger":[0.0,2.01],"cab":[2.81,1.77],"highspeed":[5.38,2.11],"freight":[8.29,1.98],"steam":[11.07,1.81],"wires":[13.69,2.09],"rails":[16.58,2.05],"points":[19.42,2.09],"signals":[22.31,2.05],"crossing":[25.16,2.26],"platform":[28.22,1.94],"station":[30.97,2.39],"clock":[34.15,1.88],"footbridge":[36.83,1.79],"signalbox":[39.42,2.15],"tunnel":[42.38,1.96],"bridge":[45.14,1.6],"depot":[47.54,2.2]},"undercity":{"road":[0.0,1.71],"trafficlight":[2.51,1.66],"manhole":[4.97,2.01],"water":[7.78,2.22],"sewer":[10.79,1.66],"gas":[13.26,1.73],"power":[15.79,2.13],"fibre":[18.72,1.98],"heating":[21.5,2.22],"drain":[24.52,1.77],"metro":[27.09,1.83],"station":[29.73,1.86],"tbm":[32.38,2.22],"foundations":[35.4,2.13],"carpark":[38.34,1.94],"roots":[41.08,1.71],"ruins":[43.58,1.88],"roadworks":[46.26,1.58]},"volcano":{"crater":[0.0,1.73],"ash":[2.53,2.28],"lightning":[5.61,1.98],"bombs":[8.39,2.13],"vent":[11.33,1.96],"sidevent":[14.09,1.9],"magma":[16.79,2.41],"layers":[20.0,1.94],"mantle":[22.74,2.24],"plates":[25.78,2.43],"lava":[29.01,2.11],"steam":[31.93,1.81],"geyser":[34.54,1.81],"island":[37.15,1.58],"rocks":[39.53,2.3],"farms":[42.63,2.35],"scientist":[45.78,1.86],"sleeping":[48.44,1.58]},"weather":{"sun":[0.0,1.94],"evaporation":[2.74,2.22],"clouds":[5.76,1.98],"rain":[8.54,2.07],"snow":[11.41,1.77],"hail":[13.98,2.26],"lightning":[17.05,2.26],"rainbow":[20.11,2.15],"wind":[23.06,1.49],"river":[25.35,1.77],"sea":[27.93,2.2],"fog":[30.92,1.77],"tornado":[33.49,2.09],"station":[36.38,1.73],"balloon":[38.91,1.58],"satellite":[41.29,2.2],"ground":[44.29,1.98],"sky":[47.07,1.92]}};
+  let clipEl = null, clip = null;
+  function clipPlayer() {
+    if (clipEl) return clipEl;
+    clipEl = new Audio(); clipEl.preload = 'auto';
+    clipEl.addEventListener('loadedmetadata', () => { if (clip) clipEl.currentTime = clip.start; });
+    clipEl.addEventListener('timeupdate', () => {
+      if (!clip) return;
+      const t = clipEl.currentTime;
+      if (t >= clip.start - 0.05 && t < clip.stop) clipEl.muted = false;
+      if (t >= clip.stop) { clipEl.pause(); clip = null; }
+    });
+    clipEl.addEventListener('error', () => { if (clip) { const f = clip.text; clip = null; sayPrompt(f, true); } });
+    return clipEl;
+  }
+  function sayClip(tid, id, text) {
+    const m = (FIND_IDX[tid] || {})[id];
+    if (!m) { sayPrompt(text, true); return; }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    const a = clipPlayer(), src = `audio-playful/find/${tid}.mp3`;
+    clip = { start: m[0], stop: m[0] + m[1] + 0.15, text };
+    a.muted = true;
+    if (!a.src.endsWith(src)) { a.src = src; } else { a.currentTime = m[0]; }
+    const pr = a.play();
+    if (pr && pr.catch) pr.catch(() => { if (clip && clip.text === text) { clip = null; sayPrompt(text, true); } });
+  }
+  function stopClip() { clip = null; if (clipEl) clipEl.pause(); }
+  function sayPrompt(text, direct) {
     try {
       if (!window.speechSynthesis) return;
       speechSynthesis.cancel();
@@ -195,7 +225,7 @@
     Object.values(g.c.pinEls).forEach(e => e.classList.remove('hintme', 'wrong'));
     g.bar.innerHTML = `<span class="fround">${g.i + 1} / ${g.pool.length}</span><span class="fq">🔍 Find: <b>“${p.short}”</b></span><button class="fx" aria-label="Stop game">✕</button><span class="ffeed"></span>`;
     g.bar.querySelector('.fx').onclick = () => endGame(true);
-    sayPrompt(`Can you find: ${p.short}?`);
+    sayClip(g.c.t.id, p.id, `Find this one! ${p.short}`);
   }
   function feedback(text, cls) { const f = game.bar.querySelector('.ffeed'); f.className = 'ffeed ' + cls; f.textContent = text; }
   function onTap(id) {
@@ -209,7 +239,7 @@
       play('ding'); burst('⭐', pinEl, 10); react(g.c.t, p, null, g.c.world);
       addStars(n, pinEl);
       feedback(`✅ Yes! That’s the ${p.name}!`, 'good');
-      sayPrompt(['Yes!', 'Brilliant!', 'Well done!', 'You found it!', 'Amazing!'][g.i % 5]);
+      sayClip('praise', 'p' + (g.i % 5), ['Yes!', 'Brilliant!', 'Well done!', 'You found it!', 'Amazing!'][g.i % 5]);
       setTimeout(() => { if (!game) return; g.i++; g.i < g.pool.length ? ask() : finish(); }, 1600);
     } else {
       g.tries++; play('buzz');
@@ -235,6 +265,7 @@
     g.bar.remove();
     Object.values(g.c.pinEls).forEach(e => e.classList.remove('hintme', 'wrong'));
     try { speechSynthesis.cancel(); } catch (e) {}
+    stopClip();
     g.c.onEnd && g.c.onEnd();
   }
 
