@@ -1,5 +1,7 @@
 // Four in a Row: the screens. The rules live in engine.js, the puzzles in puzzles.js.
-{
+// Keep this a function, not a bare { } block: older iPads lose the names inside a block.
+(function () {
+'use strict';
 const F = Four, S = () => Den.store('four'), $ = Den.$;
 const eye = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r + 5}" fill="#fff"/><circle cx="${x + 1}" cy="${y + 1}" r="${r}" fill="#1a2233"/><circle cx="${x + 3}" cy="${y - 2}" r="2.300" fill="#fff"/>`;
 const pic = {
@@ -322,4 +324,4 @@ Den.game({
     else if (sub === 'play') play(el); else if (sub === 'puzzles') puzzles(el); else if (sub === 'robot') robot(el); else menu(el);
   }
 });
-}
+})();

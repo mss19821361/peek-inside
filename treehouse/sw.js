@@ -1,6 +1,6 @@
 // Offline play. Network first, so updates show up; the saved copy is used without internet.
 // When you add a game, add its files to FILES and raise the number in CACHE.
-const CACHE = 'treehouse-v2';
+const CACHE = 'treehouse-v3';
 const FILES = ['./', 'index.html', 'core.js', 'games/four/engine.js', 'games/four/puzzles.js', 'games/four/four.js', 'games/four/four.css', 'manifest.json', 'icons/icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
