@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Treehouse of games</title>
+<meta name="claude:search" content="A children's treehouse of thinking games. The first room holds Four in a Row, a drop-the-disc strategy game with Suns and Moons: play four computer characters or a friend, try moves in a what-if mode, solve strategy puzzles, and build a robot player from if-then rule cards that also show as Python. Illustrated night-and-day treehouse look, made for tablets and phones.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Treehouse">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#9fdcf0,#13254a);--sky2:light-dark(#d9f3f7,#24406e);--ink:light-dark(#17324a,#eef5ff);--card:light-dark(#fff,#1d3560);--soft:light-dark(#e3f3f8,#2a4678);--wood:light-dark(#b8723a,#7b4a2a);--wood2:light-dark(#8f5227,#57321c);--leaf:light-dark(#4fae5c,#2c6b48);--leaf2:light-dark(#3b934c,#1f5239);--board:light-dark(#1f6fa8,#2b7fbd);--hole:light-dark(#c9ebf5,#0f1f3f);--go:light-dark(#c8430b,#ff9a4d);--goink:light-dark(#fff,#2a1200);--good:light-dark(#1e7a3c,#8fe0a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,b,button{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,7vw,52px);line-height:1.05}h2{font-size:24px;line-height:1.2}
+button{font-size:17px;color:inherit;border:0;border-radius:16px;min-height:48px;padding:8px 16px;background:var(--card);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--go);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+.main{background:var(--go);color:var(--goink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="games/four/four.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ff8a1f"/><path d="M50 10l9 14H41zM50 90l9-14H41zM10 50l14 9V41zM90 50l-14 9V41zM21.700 21.700l16.300 3.600-12.700 12.700zM78.300 78.300l-16.300-3.600 12.700-12.700zM78.300 21.700l-3.600 16.300-12.700-12.700zM21.700 78.300l3.600-16.300 12.700 12.700z" fill="#ffe08a"/><circle cx="50" cy="50" r="22" fill="#ffd34d"/></symbol>
+<symbol id="moon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#5a4b9c"/><path d="M62 18a34 34 0 1 0 18 48A28 28 0 0 1 62 18z" fill="#f3efff"/><circle cx="72" cy="38" r="4" fill="#f3efff"/></symbol>
+</defs></svg>
+
+<style>
+#bar{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:1100px;margin:auto}#bar h2{flex:1;text-align:center;font-size:21px}
+#bar button{min-width:100px;white-space:nowrap}@media(max-width:480px){#bar h2{font-size:17px}#bar button{min-width:0;font-size:15px;padding:8px 12px}}
+</style>
+<header id="bar" hidden><button id="back" data-to="">Back</button><h2 id="title"></h2><button id="voice" aria-pressed="false"><span>Voice off</span></button></header>
+
+<style>
+#home{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2));display:grid;justify-items:center;align-content:start;padding:28px 16px 32px}
+#home>svg{position:absolute;inset:0;width:100%;height:100%}
+#home>*:not(svg){position:relative}
+#home h1{text-align:center;margin-bottom:22px}
+.cabin{width:min(100%,680px);filter:none}
+.roof{height:92px;background:var(--wood2);clip-path:polygon(50% 0,100% 100%,0 100%);margin:0 -2px}
+.wall{background:repeating-linear-gradient(var(--wood) 0 34px,var(--wood2) 34px 37px);padding:18px;border-radius:0 0 18px 18px}
+#rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.room{background:#ffe9a8;color:#3a2410;border-radius:14px;padding:12px;display:grid;gap:4px;text-align:center;align-content:center;border:6px solid var(--wood2);min-height:120px}
+.room:first-child{grid-column:1/-1}.room svg{display:block;width:min(100%,300px);margin:0 auto 6px}
+.room b{font-size:20px;line-height:1.2}.room:first-child b{font-size:28px}.room small{font:500 15px/1.35 Nunito,sans-serif}
+.shut{background:var(--wood);color:#fff4e4;background:#6f4122}.shut i{width:44px;height:44px;margin:0 auto;border-radius:50% 50% 8px 8px;background:#4d2b14;box-shadow:inset 0 0 0 5px #8f5c36}
+.post{display:flex;justify-content:space-between;padding:0 60px}.post i{width:30px;height:90px;background:var(--wood2)}
+#home .grown{margin-top:-52px}
+</style>
+<main id="home">
+<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="680" cy="120" r="54" fill="light-dark(#ffd34d,#f3efff)"/><path d="M60 170q10-34 46-28 22-36 58-12 40-4 38 40z" fill="#fff" opacity=".55"/>
+<path d="M0 820q200-90 420-20t380-40v240H0z" fill="var(--leaf)" opacity=".55"/>
+<path d="M330 1000q36-180 14-420l-120-150 26-18 116 110 20-160h40l14 170 126-130 24 20-120 160q-20 230 20 418z" fill="var(--wood2)"/>
+<g fill="var(--leaf2)"><circle cx="120" cy="400" r="150"/><circle cx="680" cy="410" r="150"/><circle cx="400" cy="290" r="190"/></g>
+<g fill="var(--leaf)"><circle cx="90" cy="350" r="110"/><circle cx="250" cy="250" r="120"/><circle cx="550" cy="240" r="130"/><circle cx="720" cy="370" r="110"/></g>
+<path d="M0 920q260-70 480-10t320-20v110H0z" fill="var(--leaf2)"/></svg>
+<h1>Treehouse of games</h1>
+<div class="cabin"><div class="roof"></div><div class="wall"><div id="rooms"></div></div><div class="post"><i></i><i></i></div></div>
+<button class="grown" data-go="grownups">For grown-ups</button>
+</main>
+
+<main id="view" hidden></main>
+
+<style>
+#grownups{max-width:760px;margin:auto;padding:8px 16px 48px;display:grid;gap:14px}
+#grownups section{background:var(--card);border-radius:20px;padding:20px;display:grid;gap:10px}#grownups ul,#grownups ol{margin:0;padding-left:22px;display:grid;gap:6px}
+</style>
+<main id="grownups" hidden>
+<section><h2>Play it together</h2><p>Sit beside your child and ask these three questions before each disc. Say them the same way every time, until your child starts asking them.</p>
+<ol><li>Can I win right now?</li><li>Can the other side win next turn?</li><li>If I drop here, what lands on top?</li></ol>
+<p>Ask instead of correcting. If a weak move gets picked, let it happen, then use “Go back to this moment” after the game.</p></section>
+<section><h2>What each part trains</h2><ul>
+<li><b>Play.</b> A disc needs two taps, one to aim and one to drop. That small stop is there to slow down guessing.</li>
+<li><b>What if?</b> Freezes the real game so your child can try moves for both sides, then return. This is thinking ahead, made visible.</li>
+<li><b>Puzzles.</b> Five ideas in order: win, block, don't give a gift, make two threats, plan three moves. A wrong answer plays out what happens next.</li>
+<li><b>Teach a robot.</b> Order, conditions and debugging. The robot reads the cards from the top and does the first one that fits. “Show as Python” prints the same program as code.</li></ul></section>
+<section><h2>A gentle order</h2><p>Start with Pip, who hardly looks at the board. Move to Bolt once winning is easy. Olive looks three turns ahead and Ember six, and both will beat most adults who play fast. Ten minutes is plenty.</p></section>
+<section><h2>Saved progress</h2><p>Progress is kept in this browser on this device only.</p><button id="reset" style="background:var(--soft)">Erase saved progress</button></section>
+</main>
+
+<script src="core.js"></script>
+<script src="games/four/engine.js"></script>
+<script src="games/four/puzzles.js"></script>
+<script src="games/four/four.js"></script>
+<script>Den.start(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body></html>

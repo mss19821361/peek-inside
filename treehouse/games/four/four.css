@@ -1,0 +1,35 @@
+.four{max-width:1100px;margin:auto;padding:4px 16px 40px}
+.menu{display:grid;gap:16px}.menu section{background:var(--card);border-radius:22px;padding:18px;display:grid;gap:12px}
+.foes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.foes button{background:var(--soft);display:grid;justify-items:center;gap:2px;padding:12px 8px}.foes svg{width:84px;height:84px}.foes b{font-size:20px}.foes small,.jobs small{font:500 15px/1.35 Nunito,sans-serif}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.jobs button{text-align:left;padding:18px;border-radius:22px;display:grid;gap:4px;align-content:start}.jobs b{font-size:24px;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>*{flex:0 1 auto}
+.seg button{background:var(--soft)}.seg button[aria-pressed=true]{background:var(--board);color:#fff}
+.play{display:grid;gap:14px;justify-items:center}
+.side{display:grid;gap:12px;width:100%;align-content:start}
+.play>.side{max-width:680px}
+.board{position:relative;width:min(100%,60vh);min-width:min(100%,300px);aspect-ratio:1;margin:auto}
+@media(min-width:900px){.play{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);align-items:start}.board{width:min(100%,80vh)}#jobs+.panel{margin:0}}
+@media(max-width:500px){.foes button:last-child{grid-column:1/-1}}
+.board svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.board .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);padding:0 1%}
+.board .cols button{background:none;padding:0;border-radius:14px;min-height:0}.board .cols button:disabled{opacity:1}
+.board.think svg{opacity:.9}.board.think::after{content:"What if?";position:absolute;right:4px;top:2px;background:#ffd34d;color:#3a2410;border-radius:12px;padding:2px 12px;font:600 17px Fredoka,sans-serif;pointer-events:none}
+@keyframes fall{from{transform:translateY(var(--dy))}70%{transform:none}84%{transform:translateY(-14px)}to{transform:none}}
+.fall{animation:fall .5s cubic-bezier(.5,0,.8,1)}
+@keyframes glow{50%{opacity:.25}}.glow{animation:glow 1.2s infinite}
+.say{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 16px 12px 10px;min-height:104px}.say svg{width:72px;height:72px}.say p{font-weight:700;font-size:18px;line-height:1.35}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.btns .main{grid-column:1/-1}
+.dots{display:flex;flex-wrap:wrap;gap:8px}.dots button{min-width:44px;min-height:44px;padding:0;border-radius:50%;background:var(--soft)}.dots .done{background:#ffd34d;color:#3a2410}.dots [aria-current]{box-shadow:0 0 0 4px var(--go)}
+.set{display:grid;gap:8px}
+.cards{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--c);color:#14202e;border-radius:14px;padding:8px 8px 8px 14px;border:4px solid transparent;line-height:1.25}
+.rule b{font-size:17px}.rule.no{opacity:.5}.rule.look{border-color:var(--ink)}.rule.yes{border-color:var(--good);box-shadow:0 0 0 3px var(--good)}
+.rule span{display:flex;gap:4px}.rule span button{min-width:44px;min-height:44px;padding:0;background:#fff;color:#14202e;border-radius:10px}
+.tray{display:flex;flex-wrap:wrap;gap:8px}.tray button{background:var(--c);color:#14202e;text-align:left;line-height:1.2}
+.panel{background:var(--card);border-radius:20px;padding:16px;display:grid;gap:12px}
+.tally{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.tally i{aspect-ratio:1;border-radius:50%;background:var(--soft)}.tally .win{background:#ff8a1f}.tally .loss{background:#5a4b9c}.tally .stuck{background:repeating-linear-gradient(45deg,#9aa 0 4px,#566 4px 8px)}.tally .draw{background:#9aa}
+.panel pre{margin:0;overflow-x:auto;background:#10233f;color:#e8f3ff;border-radius:12px;padding:14px;font:14px/1.55 ui-monospace,Menlo,monospace}
+.empty{border:3px dashed currentColor;border-radius:14px;padding:14px;opacity:.75}
+.robot .board{width:min(100%,42vh)}

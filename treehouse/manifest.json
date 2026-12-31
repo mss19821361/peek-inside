@@ -1,0 +1,2 @@
+{ "name": "Treehouse of games", "short_name": "Treehouse", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#9fdcf0", "theme_color": "#9fdcf0",
+  "icons": [{ "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }] }
