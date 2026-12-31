@@ -25,13 +25,13 @@ function Board(el, onCol) {
   // o: b board, last column just played, aim column, p whose aim, glow columns, bad column, think
   return o => {
     const b = o.b, w = F.winLine(b), top = c => { for (let r = 5; r >= 0; r--) if (b[F.at(c, r)]) return r; return -1; };
-    let s = `<rect y="100" width="700" height="605" rx="34" fill="var(--hole)"/>`;
+    let s = `<rect y="100" width="700" height="605" rx="34" style="fill:var(--hole)"/>`;
     for (let i = 0; i < 42; i++) if (b[i]) {
       const c = i % 7, r = Math.floor(i / 7), fresh = o.last === c && top(c) === r;
       s += disc(b[i], X(c), Y(r), fresh ? `class="fall" style="--dy:${50 - Y(r)}px"` : '');
     }
     if (o.aim != null) { const r = F.row(b, o.aim); s += disc(o.p, X(o.aim), 50) + disc(o.p, X(o.aim), Y(r), 'opacity=".45"'); }
-    s += `<path fill-rule="evenodd" fill="var(--board)" d="M34 100H666a34 34 0 0 1 34 34V671a34 34 0 0 1-34 34H34a34 34 0 0 1-34-34V134a34 34 0 0 1 34-34z${holes}"/>`;
+    s += `<path fill-rule="evenodd" style="fill:var(--board)" d="M34 100H666a34 34 0 0 1 34 34V671a34 34 0 0 1-34 34H34a34 34 0 0 1-34-34V134a34 34 0 0 1 34-34z${holes}"/>`;
     for (const c of o.glow || []) { const r = F.row(b, c); if (r >= 0) s += `<circle class="glow" cx="${X(c)}" cy="${Y(r)}" r="38" fill="none" stroke="#ffd34d" stroke-width="11"/>`; }
     for (const c of o.bad || []) { const r = F.row(b, c); if (r >= 0) s += `<path class="glow" d="M${X(c) - 22} ${Y(r) - 22}l44 44m0-44l-44 44" stroke="#e0322b" stroke-width="13" stroke-linecap="round"/>`; }
     if (w) { const p = i => [X(i % 7), Y(Math.floor(i / 7))], [a, z] = [p(w[0]), p(w[3])]; s += `<path d="M${a}L${z}" stroke="#fff" stroke-width="14" stroke-linecap="round"/>` + w.map(i => `<circle cx="${p(i)[0]}" cy="${p(i)[1]}" r="42" fill="none" stroke="#fff" stroke-width="9"/>`).join(''); }
@@ -197,7 +197,7 @@ function puzzle(el, set, n) {
     left--;
     Den.later(() => {
       const t = F.wins(b, 1), all = F.free(b);
-      const reply = t.length ? t[0] : all.find(c => !F.canForce(F.drop(b, c, 2), 1, left - 1)) ?? all[0];
+      const hold = all.filter(c => !F.canForce(F.drop(b, c, 2), 1, left - 1)), reply = t.length ? t[0] : hold.concat(all)[0];
       off = false; put(reply, 2);
       ui.say(t.length > 1 ? 'Two threats! Moon blocked one. Now finish it.' : left === 1 ? 'Moon answered. Now finish it.' : 'Moon had to answer. What next?');
     }, 1000);

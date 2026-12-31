@@ -30,7 +30,8 @@ const Den = (() => {
     if (g) {
       const sub = h.slice(g.id.length + 1);
       $('#title').textContent = g.name; $('#back').dataset.to = sub ? g.id : '';
-      g.open($('#view'), sub);
+      try { g.open($('#view'), sub); }
+      catch (e) { $('#view').innerHTML = '<p style="padding:24px"></p>'; $('#view p').textContent = 'This game could not open. Show this to a grown-up: ' + e; }
     } else { $('#title').textContent = 'For grown-ups'; $('#back').dataset.to = ''; $('#view').innerHTML = ''; }
     scrollTo(0, 0);
   }

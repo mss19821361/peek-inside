@@ -7,18 +7,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Treehouse">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#9fdcf0,#13254a);--sky2:light-dark(#d9f3f7,#24406e);--ink:light-dark(#17324a,#eef5ff);--card:light-dark(#fff,#1d3560);--soft:light-dark(#e3f3f8,#2a4678);--wood:light-dark(#b8723a,#7b4a2a);--wood2:light-dark(#8f5227,#57321c);--leaf:light-dark(#4fae5c,#2c6b48);--leaf2:light-dark(#3b934c,#1f5239);--board:light-dark(#1f6fa8,#2b7fbd);--hole:light-dark(#c9ebf5,#0f1f3f);--go:light-dark(#c8430b,#ff9a4d);--goink:light-dark(#fff,#2a1200);--good:light-dark(#1e7a3c,#8fe0a4)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Plain colours on purpose: older iPads do not know light-dark(), aspect-ratio or inset */
+:root{color-scheme:light;--sky:#9fdcf0;--sky2:#d9f3f7;--ink:#17324a;--card:#fff;--soft:#e3f3f8;--wood:#b8723a;--wood2:#8f5227;--leaf:#4fae5c;--leaf2:#3b934c;--board:#1f6fa8;--hole:#c9ebf5;--go:#c8430b;--goink:#fff;--good:#1e7a3c;--orb:#ffd34d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sky:#13254a;--sky2:#24406e;--ink:#eef5ff;--card:#1d3560;--soft:#2a4678;--wood:#7b4a2a;--wood2:#57321c;--leaf:#2c6b48;--leaf2:#1f5239;--board:#2b7fbd;--hole:#0f1f3f;--go:#ff9a4d;--goink:#2a1200;--good:#8fe0a4;--orb:#f3efff}}
+:root[data-theme=dark]{color-scheme:dark;--sky:#13254a;--sky2:#24406e;--ink:#eef5ff;--card:#1d3560;--soft:#2a4678;--wood:#7b4a2a;--wood2:#57321c;--leaf:#2c6b48;--leaf2:#1f5239;--board:#2b7fbd;--hole:#0f1f3f;--go:#ff9a4d;--goink:#2a1200;--good:#8fe0a4;--orb:#f3efff}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{min-height:100%}
 body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,b,button{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,7vw,52px);line-height:1.05}h2{font-size:24px;line-height:1.2}
+h1,h2,h3,b,button{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:40px;font-size:clamp(34px,7vw,52px);line-height:1.05}h2{font-size:24px;line-height:1.2}
 button{font-size:17px;color:inherit;border:0;border-radius:16px;min-height:48px;padding:8px 16px;background:var(--card);cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--go);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
 .main{background:var(--go);color:var(--goink)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="games/four/four.css">
+<link rel="stylesheet" href="games/four/four.css?v=2">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ff8a1f"/><path d="M50 10l9 14H41zM50 90l9-14H41zM10 50l14 9V41zM90 50l-14 9V41zM21.700 21.700l16.300 3.600-12.700 12.700zM78.300 78.300l-16.300-3.600 12.700-12.700zM78.300 21.700l-3.600 16.300-12.700-12.700zM21.700 78.300l3.600-16.300 12.700 12.700z" fill="#ffe08a"/><circle cx="50" cy="50" r="22" fill="#ffd34d"/></symbol>
@@ -33,7 +35,7 @@ button:focus-visible{outline:4px solid var(--go);outline-offset:2px}button:disab
 
 <style>
 #home{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2));display:grid;justify-items:center;align-content:start;padding:28px 16px 32px}
-#home>svg{position:absolute;inset:0;width:100%;height:100%}
+#home>svg{position:absolute;top:0;left:0;width:100%;height:100%}
 #home>*:not(svg){position:relative}
 #home h1{text-align:center;margin-bottom:22px}
 .cabin{width:min(100%,680px);filter:none}
@@ -49,12 +51,12 @@ button:focus-visible{outline:4px solid var(--go);outline-offset:2px}button:disab
 </style>
 <main id="home">
 <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<circle cx="680" cy="120" r="54" fill="light-dark(#ffd34d,#f3efff)"/><path d="M60 170q10-34 46-28 22-36 58-12 40-4 38 40z" fill="#fff" opacity=".55"/>
-<path d="M0 820q200-90 420-20t380-40v240H0z" fill="var(--leaf)" opacity=".55"/>
-<path d="M330 1000q36-180 14-420l-120-150 26-18 116 110 20-160h40l14 170 126-130 24 20-120 160q-20 230 20 418z" fill="var(--wood2)"/>
-<g fill="var(--leaf2)"><circle cx="120" cy="400" r="150"/><circle cx="680" cy="410" r="150"/><circle cx="400" cy="290" r="190"/></g>
-<g fill="var(--leaf)"><circle cx="90" cy="350" r="110"/><circle cx="250" cy="250" r="120"/><circle cx="550" cy="240" r="130"/><circle cx="720" cy="370" r="110"/></g>
-<path d="M0 920q260-70 480-10t320-20v110H0z" fill="var(--leaf2)"/></svg>
+<circle cx="680" cy="120" r="54" style="fill:var(--orb)"/><path d="M60 170q10-34 46-28 22-36 58-12 40-4 38 40z" fill="#fff" opacity=".55"/>
+<path d="M0 820q200-90 420-20t380-40v240H0z" style="fill:var(--leaf)" opacity=".55"/>
+<path d="M330 1000q36-180 14-420l-120-150 26-18 116 110 20-160h40l14 170 126-130 24 20-120 160q-20 230 20 418z" style="fill:var(--wood2)"/>
+<g style="fill:var(--leaf2)"><circle cx="120" cy="400" r="150"/><circle cx="680" cy="410" r="150"/><circle cx="400" cy="290" r="190"/></g>
+<g style="fill:var(--leaf)"><circle cx="90" cy="350" r="110"/><circle cx="250" cy="250" r="120"/><circle cx="550" cy="240" r="130"/><circle cx="720" cy="370" r="110"/></g>
+<path d="M0 920q260-70 480-10t320-20v110H0z" style="fill:var(--leaf2)"/></svg>
 <h1>Treehouse of games</h1>
 <div class="cabin"><div class="roof"></div><div class="wall"><div id="rooms"></div></div><div class="post"><i></i><i></i></div></div>
 <button class="grown" data-go="grownups">For grown-ups</button>
@@ -79,9 +81,9 @@ button:focus-visible{outline:4px solid var(--go);outline-offset:2px}button:disab
 <section><h2>Saved progress</h2><p>Progress is kept in this browser on this device only.</p><button id="reset" style="background:var(--soft)">Erase saved progress</button></section>
 </main>
 
-<script src="core.js"></script>
-<script src="games/four/engine.js"></script>
-<script src="games/four/puzzles.js"></script>
-<script src="games/four/four.js"></script>
+<script src="core.js?v=2"></script>
+<script src="games/four/engine.js?v=2"></script>
+<script src="games/four/puzzles.js?v=2"></script>
+<script src="games/four/four.js?v=2"></script>
 <script>Den.start(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body></html>
